@@ -6,7 +6,7 @@ import os
 import sys
 import json
 
-# 画像・アイコンパスの取得（PyInstallerでも対応）
+
 base_dir = getattr(sys, '_MEIPASS', os.path.dirname(os.path.abspath(__file__)))
 img_path = os.path.join(base_dir, "list_icon.png")
 icon_path = os.path.join(base_dir, "todo_icon.ico")
@@ -118,7 +118,7 @@ class ToDoApp:
         self.tree.column("期限", anchor="w", width=150)
         self.tree.grid(row=0, column=0)
 
-        # ★ ダブルクリックで編集画面へ（追加）
+
         self.tree.bind("<Double-1>", self.on_tree_double_click)
 
         scrollbar = ttk.Scrollbar(tree_frame, orient="vertical", command=self.tree.yview)
@@ -441,3 +441,4 @@ if __name__ == "__main__":
     root = tk.Tk()
     app = ToDoApp(root)
     root.mainloop()
+
